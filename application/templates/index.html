@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta
+        name="description"
+        content="Deployment status dashboard for the AWS blue-green and rolling deployment project."
+    >
+
+    <title>
+        {{ deployment.application_name }} | {{ deployment.version }}
+    </title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='style.css') }}"
+    >
+</head>
+
+<body class="environment-{{ deployment.environment | lower }}">
+    <main class="dashboard">
+        <header class="dashboard-header">
+            <div>
+                <p class="project-label">
+                    AWS ZERO-DOWNTIME DEPLOYMENT PLATFORM
+                </p>
+
+                <h1>{{ deployment.application_name }}</h1>
+
+                <p class="release-message">
+                    {{ deployment.release_message }}
+                </p>
+            </div>
+
+            <div class="status-badge">
+                <span class="status-indicator"></span>
+                Healthy
+            </div>
+        </header>
+
+        <section class="deployment-banner">
+            <p>Active environment</p>
+
+            <h2>{{ deployment.environment }}</h2>
+
+            <span>{{ deployment.version }}</span>
+        </section>
+
+        <section class="details-grid">
+            <article class="detail-card">
+                <p>Application Version</p>
+                <h3>{{ deployment.version }}</h3>
+            </article>
+
+            <article class="detail-card">
+                <p>Deployment Environment</p>
+                <h3>{{ deployment.environment }}</h3>
+            </article>
+
+            <article class="detail-card">
+                <p>EC2 Instance ID</p>
+                <h3>{{ deployment.instance_id }}</h3>
+            </article>
+
+            <article class="detail-card">
+                <p>Availability Zone</p>
+                <h3>{{ deployment.availability_zone }}</h3>
+            </article>
+        </section>
+
+        <section class="deployment-details">
+            <div>
+                <p class="detail-heading">Deployment timestamp</p>
+                <p>{{ deployment.deployment_time }}</p>
+            </div>
+
+            <div>
+                <p class="detail-heading">Health endpoint</p>
+                <a href="/health">/health</a>
+            </div>
+
+            <div>
+                <p class="detail-heading">Version endpoint</p>
+                <a href="/version">/version</a>
+            </div>
+        </section>
+
+        <footer>
+            <p>
+                Blue-Green and Rolling Infrastructure Deployments on AWS
+            </p>
+
+            <p>Built by Jeremiah Abah</p>
+        </footer>
+    </main>
+</body>
+</html>

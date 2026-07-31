@@ -1,0 +1,29 @@
+# Python virtual environment
+.venv/
+
+# Python-generated files
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Environment variables and secrets
+.env
+*.pem
+*.key
+
+# macOS
+.DS_Store
+
+# VS Code local settings
+.vscode/
+
+# Terraform working files and state
+**/.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+crash.log
+crash.*.log
+
+# Application logs
+*.log

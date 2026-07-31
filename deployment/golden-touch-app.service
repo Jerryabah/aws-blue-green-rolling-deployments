@@ -1,0 +1,33 @@
+[Unit]
+Description=Golden Touch Deployment Portal
+Documentation=https://github.com/Jerryabah/aws-blue-green-rolling-deployments
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=simple
+User=golden-touch
+Group=golden-touch
+WorkingDirectory=/opt/golden-touch-app
+EnvironmentFile=/etc/golden-touch-app.env
+
+ExecStart=/opt/golden-touch-app/.venv/bin/gunicorn \
+    --bind 0.0.0.0:8000 \
+    --workers 2 \
+    --worker-class gthread \
+    --threads 2 \
+    --timeout 30 \
+    --access-logfile - \
+    --error-logfile - \
+    application.app:app
+
+Restart=always
+RestartSec=5
+
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectHome=true
+ProtectSystem=full
+
+[Install]
+WantedBy=multi-user.target
